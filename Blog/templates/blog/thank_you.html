@@ -1,0 +1,36 @@
+{% extends "base.html" %} 
+
+
+{% block nav %} 
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url "starting-page" %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="{% url "posts-page" %}">All Posts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="{% url "contact-page" %}">Contact Me</a>
+          </li>
+        </ul>
+      </div>
+{% endblock %}
+
+{% load static %}
+
+
+
+{% block content %}
+<head>
+  <link rel="stylesheet" href="{% static "blog/style.css" %}">
+</head>
+<body>
+  <form action="/" style="padding: 30px 60px;">
+    <h5>Thank you for reaching out to me. I will look into your message with priority and will respond back as early as I can. Have a good day :)</h5>
+      <button type="submit">ok</button>
+  </form>
+</body>
+
+
+{% endblock %}

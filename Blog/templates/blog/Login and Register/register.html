@@ -1,0 +1,48 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block content %}
+<head>
+  <link rel="stylesheet" href="{% static "blog/style.css" %}">
+</head>
+<body>
+  <h1>register page</h1>
+  {% comment %} <form method="POST">
+      {% csrf_token %}
+      <div class="form-control {% if field.errors %}errors{% endif %}">
+      <label for="uname">First Name:</label>
+      <input type="text" placeholder="Enter your First Name" name='uname'><br>
+
+      <label for="uname">Last Name:</label>
+      <input type="text" placeholder="Enter your Last Name" name='uname'><br>
+
+      <label for="uname">UserName:</label>
+      <input type="text" placeholder="Enter your username" name='uname'><br>
+
+      <label for="pass">Password:</label>
+      <input type="password" placeholder="Enter your password" name='pass'><br>
+
+      <button type="submit">Submit</button>
+      <p>already have an account? <a href="{% url 'login' %}">Login Here</a></p>
+      </div>
+  </form> {% endcomment %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-control {% if field.errors %}errors{% endif %}">
+    {{ form.as_p }}
+    <button type="submit">Register</button>
+    <p>already have an account? <a href="{% url 'login' %}">Login Here</a></p>
+    </div>
+  </form>
+    {% comment %} {% for field in form %}
+      <div class="form-control {% if field.errors %}errors{% endif %}">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit">Send</button>
+  </form> {% endcomment %}
+</body>
+{% endblock %}

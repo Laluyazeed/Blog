@@ -1,0 +1,381 @@
+{% extends "base.html" %} {% load static %} {% block css_files %} <link
+rel="stylesheet" href="{% static "blog/cart.css" %}" />
+<!-- <script src="{% static 'blog/jquery.js' %}"></script> -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+{% endblock %} {% block content %}
+
+<!-- <div class="card">
+  <div class="row">
+    <div class="col-md-8 cart">
+      <div class="title">
+        <div class="row">
+          <div class="col">
+            <h4><b>Shopping Cart</b></h4>
+          </div>
+          <div class="col align-self-center text-right text-muted">3 items</div>
+        </div>
+      </div>
+      {% for x in cart %}
+
+      <div class="row border-top border-bottom">
+        <div class="row main align-items-center">
+          <div class="col-2">
+            <img class="img-fluid" src="{{x.Cart_Image.url}}" />
+          </div>
+          <div class="col">
+            <div class="row">{{x.Cart_Name}}</div>
+          </div>
+          <div class="col">
+            <div class="row">Price: ${{x.Cart_Price}}</div>
+          </div>
+          <div class="col" id="tbody">
+            <input
+              type="button"
+              data-sid="{{x.Cart_id}}"
+              class="btn-add"
+              value="+"
+              style="width: 25px"
+            />
+            <input
+              type="text"
+              name="qty"
+              id="qty{{x.Cart_id}}"
+              value="{{x.Cart_qty}}"
+            />
+            <input
+              type="button"
+              data-sid="{{x.Cart_id}}"
+              class="btn-sub"
+              value="-"
+              style="width: 25px"
+            />
+          </div>
+          <div class="col">
+            Total: $<span id="price{{x.Cart_id}}">{{x.get_total}}</span>
+            <span class="close">&#10005;</span>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+
+      <div class="back-to-shop">
+        <a href="{% url 'products' %}">&leftarrow;</a
+        ><span class="text-muted">Back to shop</span>
+      </div>
+    </div>
+    <div class="col-md-4 summary border">
+      <div>
+        <h5><b>Order Summary</b></h5>
+      </div>
+      <hr />
+      <p>PRICE:</p>
+      <p>DISCOUNT:</p>
+      <div
+        class="row"
+        style="border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 2vh 0"
+      >
+        <div class="col">TOTAL PRICE</div>
+        <div class="col text-right">&euro;<span id="total_price"></span></div>
+      </div>
+      <div style="display: flex; justify-content: center">
+        <button class="btn btn-success m-1">CHECKOUT</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- 
+<div class="container-fluid" style="padding: 0;">
+  <div class="row">
+    <div class="col-8">
+      <center><h4><b>Shopping Cart</b></h4></center>
+      <table width="100%" >
+        {% for x in cart %}
+        <tr style="border:1px solid #ccc">
+          <td>
+            <img class="img-fluid" src="{{x.Cart_Image.url}}" width="50%"/>
+          </td>
+          <td>{{x.Cart_Name}}</td>
+          <td>Price: ${{x.Cart_Price}}</td>
+          <td>
+            <input
+              type="button"
+              data-sid="{{x.Cart_id}}"
+              class="btn-add"
+              value="+"
+              style="width: 25px"
+            />
+            <input
+              type="text"
+              name="qty"
+              id="qty{{x.Cart_id}}"
+              value="{{x.Cart_qty}}"
+            />
+            <input
+              type="button"
+              data-sid="{{x.Cart_id}}"
+              class="btn-sub"
+              value="-"
+              style="width: 25px"
+            />
+          </td>
+          <td>
+            Total: $<span id="price{{x.Cart_id}}">{{x.get_total}}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div class="col-4"> -->
+<!-- <div>
+        <h5><b>Order Summary</b></h5>
+      </div>
+      <hr />
+      <p>PRICE:</p>
+      <p>DISCOUNT:</p>
+      <!-- <div
+        class="row"
+        style="border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 2vh 0"
+      > -->
+<!-- <div class="col">TOTAL PRICE</div>
+        <div class="col text-right">$<span id="total_price"></span></div>
+      </div>
+        <button class="btn btn-success m-1">CHECKOUT</button> -->
+<!-- </div> -->
+<!-- </div>
+</div> -->
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-8">
+      <center>
+        <h4><b>Shopping Cart</b></h4>
+      </center>
+      <!-- <table width="100%">
+        {% for x in cart %}
+        <tr style="border: 1px solid #ccc">
+          <td width="200px">
+            <img class="img-fluid" src="{{x.Cart_Image.url}}" />
+          </td>
+          <td>
+            <center>{{x.Cart_Name}}</center>
+          </td>
+          <td>Price: ${{x.Cart_Price}}</td>
+          <td width="20%">
+            <input
+              type="button"
+              data-sid="{{x.Cart_id}}"
+              class="btn-add"
+              value="+"
+              style="width: 25px"
+            />
+
+            <input
+              type="text"
+              name="qty"
+              id="qty{{x.Cart_id}}"
+              value="{{x.Cart_qty}}"
+            />
+            <input
+              type="button"
+              data-sid="{{x.Cart_id}}"
+              class="btn-sub"
+              value="-"
+              style="width: 25px"
+            />
+          </td>
+          <td>
+            Total: $<span id="price{{x.Cart_id}}">{{x.get_total}}</span>
+            <span class="close">&#10005;</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </table> -->
+      <table id="tbody" width="100%"></table>
+      <center>
+        <h3 id="status"></h3>
+        <button class="btn btn-primary" style="margin: 50px;">
+        <a href="{% url 'products' %}" style="text-decoration: none;color:white;">
+        Continue Shoping
+        </a>
+        </button>
+      </center>
+    </div>
+    <div class="col-4" id="order_summary">
+      <div>
+        <h5><b >Order Summary</b></h5>
+      </div>
+      <hr />
+      <p>Price: $<span id="total_price"> </span></p>
+      <p>Discount: 10%</p>
+      <hr />
+      <p>Total Price: $<span id="discount_total_price"></span></p>
+      <button class="btn btn-success">CHECKOUT</button>
+      <button class="btn btn-primary" style="margin: 50px;">
+        <a href="{% url 'products' %}" style="text-decoration: none;color:white;">
+        Continue Shoping
+        </a>
+        </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $(".btn-add").click(function () {
+      let id = $(this).attr("data-sid");
+      mydata = { sid: id };
+      $.ajax({
+        url: "{% url 'addqty' %}",
+        method: "POST",
+        data: mydata,
+        dataType: "json",
+        success: function (data) {
+          $("#qty" + id).val(data.qty);
+          $("#price" + id).html(data.price);
+          $("#total_price").html(data.total_price);
+          discount = data.total_price * 0.9;
+          $("#discount_total_price").html(discount);
+        },
+      });
+    });
+    $(".btn-sub").click(function () {
+      //console.log("Edit Button Clicked");
+      let id = $(this).attr("data-sid");
+      mydata = { sid: id };
+      $.ajax({
+        url: "{% url 'subqty' %}",
+        method: "POST",
+        data: mydata,
+        dataType: "json",
+        success: function (data) {
+          $("#qty" + id).val(data.qty);
+          $("#price" + id).html(data.price);
+          $("#total_price").html(data.total_price);
+          discount = data.total_price * 0.9;
+          $("#discount_total_price").html(discount);
+        },
+      });
+    });
+  });
+
+  $(document).ready(function () {
+    setInterval(function () {
+      let id = $(this).attr("data-sid");
+      mydata = { sid: id };
+      $.ajax({
+        type: "GET",
+        url: '{% url "getcart" %}',
+        data: mydata,
+        success: function (data) {
+          console.log(data.cart)
+          if (data.status =='True'){
+            $("#status").html('No items in Cart')
+            $("#order_summary").empty()          
+          }
+          $("#tbody").empty();
+          for (let key in data.cart) {
+            var total_price =
+              data.cart[key].Cart_qty * data.cart[key].Cart_Price;
+            let temp =
+              '<tr style="border:1px solid #ccc">' +
+              '<td width="200px">' +
+              '<img class="img-fluid" src="../../../media/' +
+              data.cart[key].Cart_Image +
+              '" />' +
+              "</td>" +
+              "<td >" +
+              "<center>" +
+              data.cart[key].Cart_Name +
+              "</center>" +
+              "</td>" +
+              "<td>Price: $" +
+              data.cart[key].Cart_Price +
+              "</td>" +
+              '<td width="20%">' +
+              '<input type="button" data-sid="' +
+              data.cart[key].Cart_id +
+              '" class="btn-add1" value="+" style="width: 25px" />' +
+              '<input type="text" name="qty" id="qty' +
+              data.cart[key].Cart_id +
+              '" value="' +
+              data.cart[key].Cart_qty +
+              '" />' +
+              '<input type="button" data-sid="' +
+              data.cart[key].Cart_id +
+              '" class="btn-sub1" value="-" style="width: 25px" />' +
+              "</td>" +
+              "</td>" +
+              "<td>Item Total: $" +
+              total_price +
+              "</td>" +
+              "<td>" +
+              '<button class="close btn-remove" data-sid="' +
+              data.cart[key].Cart_id +
+              '" style="border: 1px #ccc solid">&#10005;Remove</button>' +
+              "</td>" +
+              "</tr>";
+            $("#tbody").append(temp);
+          }
+          $("#total_price").html(data.total_price);
+          discount = data.total_price * 0.9;
+          $("#discount_total_price").html(discount);
+          $(".btn-add1").click(function () {
+            let id = $(this).attr("data-sid");
+            mydata = { sid: id };
+            $.ajax({
+              url: "{% url 'addqty' %}",
+              method: "POST",
+              data: mydata,
+              dataType: "json",
+              success: function (data) {
+                $("#qty" + id).val(data.qty);
+                $("#price" + id).html(data.price);
+                $("#total_price").html(data.total_price);
+                let discount = data.total_price * 0.9;
+                $("#discount_total_price").html(discount);
+              },
+            });
+          });
+          $(".btn-sub1").click(function () {
+            //console.log("Edit Button Clicked");
+            let id = $(this).attr("data-sid");
+            mydata = { sid: id };
+            $.ajax({
+              url: "{% url 'subqty' %}",
+              method: "POST",
+              data: mydata,
+              dataType: "json",
+              success: function (data) {
+                $("#qty" + id).val(data.qty);
+                $("#price" + id).html(data.price);
+                $("#total_price").html(data.total_price);
+                let discount = data.total_price * 0.9;
+                $("#discount_total_price").html(discount);
+              },
+            });
+          });
+          $(".btn-remove").click(function () {
+            // console.log("Edit Button Clicked");
+            let id = $(this).attr("data-sid");
+            mydata = { sid: id };
+            $.ajax({
+              url: "{% url 'removeitem' %}",
+              method: "POST",
+              data: mydata,
+              dataType: "json",
+              success: function (data) {
+                console.log("hi");
+              },
+            });
+          });
+        },
+        error: function (data) {
+          console.log("an error occured");
+        },
+      });
+    }, 400);
+  });
+</script>
+
+{% endblock content %}

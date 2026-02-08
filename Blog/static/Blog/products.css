@@ -1,0 +1,13 @@
+.productcontainer{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+a{
+    text-decoration: none;
+}
+
+body{
+    padding: 0;
+    margin: 0;
+    
+}
